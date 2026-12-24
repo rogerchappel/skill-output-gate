@@ -678,3 +678,12 @@ function runCli(args) {
     encoding: 'utf8',
   });
 }
+
+test('deployment rule pack accepts verified config validation and flags an unexecuted rollout check', () => {
+  const good = parseRunSummary(fs.readFileSync('fixtures/deployment-good.md', 'utf8'), 'fixtures/deployment-good.md');
+  const bad = parseRunSummary(fs.readFileSync('fixtures/deployment-bad.md', 'utf8'), 'fixtures/deployment-bad.md');
+
+  assert.equal(evaluateGate(good).status, 'pass');
+  assert.equal(evaluateGate(bad).status, 'fail');
+  assert.ok(evaluateGate(bad).findings.some(item => item.code === 'failed_verification'));
+});
