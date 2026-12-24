@@ -26,3 +26,16 @@ Warning findings:
 - No clearly passing verification entry
 - Missing risk or limitation note
 - Missing next action or no-follow-up note
+
+## Deployment rule pack
+
+Use `fixtures/deployment-good.md` and `fixtures/deployment-bad.md` when
+reviewing deployment-change handoffs. The pack uses the existing general
+summary format: a concise change summary, a concrete workflow or configuration
+artifact, verification entries, a risk note, and a next action. A deployment
+validation that was not executed (or failed) is blocking even when another
+check passed; operator approval or rollout remains a risk/next action and is
+not represented as completed verification. The passing fixture demonstrates
+configuration validation completed, while the failing fixture records staging
+verification as not executed. The pack adds no special gate mode and preserves
+the default evidence rules.
